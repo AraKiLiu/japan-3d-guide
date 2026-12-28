@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#d6e7ee" />
+    <title>日本 3D 旅遊導覽</title>
+    <meta name="description" content="用 3D 地圖漫遊日本 47 都道府縣，點選就會立起當地地標的立體模型。" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      // 入口の保険: main.js(と import しているモジュール)が読めない・初期化に失敗したときに、文字の案内を出す
+      (function () {
+        var shown = false;
+        window.__bootFail = function (why) {
+          if (shown || document.documentElement.getAttribute("data-ready")) return;
+          shown = true;
+          var box = document.getElementById("boot-error"), msg = document.getElementById("boot-error-msg"), boot = document.getElementById("boot");
+          if (boot) boot.hidden = true;
+          if (msg) msg.textContent = why === "slow" ? "導覽載入時間較長，可能是網路較慢。" : "導覽沒有順利啟動（" + why + "）。";
+          if (box) box.hidden = false;
+        };
+        window.addEventListener("error", function (e) {
+          var t = e.target;
+          if (t && t.tagName === "SCRIPT") window.__bootFail("程式檔載入失敗");
+          // 模組を読み込んだあと、起動の合図より前に止まった(資料の読み込みエラーなど)
+          else if (t === window && !document.documentElement.getAttribute("data-ready")) setTimeout(function () { window.__bootFail("初始化錯誤"); }, 0);
+        }, true);
+        setTimeout(function () { window.__bootFail("slow"); }, 20000);
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/main-CxMWtYIG.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/snow-bgexxbwR.js">
+    <link rel="modulepreload" crossorigin href="./assets/seasons-RYa6Uyez.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-BmaJr4lw.js">
+    <link rel="modulepreload" crossorigin href="./assets/prefs-dy2uApNt.js">
+    <link rel="modulepreload" crossorigin href="./assets/events-CpdApNvW.js">
+    <link rel="modulepreload" crossorigin href="./assets/hubs-D5QAdp7D.js">
+    <link rel="modulepreload" crossorigin href="./assets/clock-C37FvaiI.js">
+    <link rel="modulepreload" crossorigin href="./assets/spots-iTk_gx3s.js">
+    <link rel="modulepreload" crossorigin href="./assets/looks-BbfRHZtz.js">
+    <link rel="modulepreload" crossorigin href="./assets/event-spots-DL5yX4gR.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-D3DGkvP0.css">
+  </head>
+  <body>
+    <canvas id="stage" tabindex="0" role="application" aria-label="日本 3D 地圖。方向鍵旋轉、加減號縮放、Esc 返回" hidden></canvas>
+    <div class="boot" id="boot">
+      <span class="boot-seal" aria-hidden="true">日</span>
+      <div>
+        <span id="map-loading" role="status">正在載入導覽…</span>
+        <div class="boot-actions" id="map-retry" hidden><button type="button" onclick="location.reload()">重新整理</button></div>
+      </div>
+    </div>
+    <div class="boot-error" id="boot-error" role="alert" hidden>
+      <b>無法開啟導覽</b>
+      <p id="boot-error-msg"></p>
+      <p>可以重新整理再試一次。</p>
+      <div class="boot-actions"><button type="button" onclick="location.reload()">重新整理</button></div>
+    </div>
+    <div id="labels" class="labels" aria-hidden="false"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-seal" aria-hidden="true">日</span>
+        <div>
+          <h1>日本 3D 旅遊導覽</h1>
+          <p class="brand-sub">47 都道府縣・點選看地標</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="search" id="search">
+          <input id="search-input" type="search" placeholder="搜尋景點、活動或縣名" autocomplete="off" aria-label="搜尋景點、活動或縣名"
+                 role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" />
+          <ul id="search-results" class="search-results" role="listbox" aria-label="搜尋結果" hidden></ul>
+        </div>
+        <button type="button" class="round-btn wish-btn" id="wish-btn" aria-label="想去清單"><span aria-hidden="true">♥</span><span class="wish-n" id="wish-n" hidden></span></button>
+        <button type="button" class="round-btn" id="help-btn" aria-label="操作說明">?</button>
+      </div>
+    </header>
+
+    <nav class="regions" id="regions" aria-label="地區"></nav>
+
+    <p class="hint" id="hint">拖曳旋轉・滾輪縮放・點選都道府縣</p>
+    <div class="badge" id="badge" hidden></div>
+
+    <aside class="panel" id="panel" hidden aria-live="polite">
+      <button type="button" class="sheet-handle" id="sheet-handle" aria-label="展開或收合"></button>
+      <button type="button" class="close" id="panel-close" aria-label="返回全日本">×</button>
+      <div id="panel-body"></div>
+    </aside>
+
+    <div class="dock" id="dock">
+      <button type="button" class="dock-btn" id="map-angle-btn" aria-label="地圖站直" aria-describedby="map-angle-label" aria-pressed="false" hidden><span class="dock-k">地圖</span><span id="map-angle-label">斜躺</span></button>
+      <button type="button" class="dock-btn tool" id="phase-btn"><span class="dock-k">時段</span><span id="phase-label"></span></button>
+      <button type="button" class="dock-btn tool" id="season-btn"><span class="dock-k">季節</span><span id="season-label"></span></button>
+      <button type="button" class="dock-btn stamp" id="stamp-btn"><span class="dock-k">集印</span><span id="stamp-count">0/47</span></button>
+      <button type="button" class="dock-btn route" id="route-btn" aria-pressed="false"><span class="dock-k">路線</span><span class="lbl-long" id="route-label">自己排</span></button>
+      <button type="button" class="dock-btn" id="hub-btn" aria-pressed="true" title="機場、車站、港口：自動（拉近才出現）／顯示／隱藏"><span class="dock-k">交通</span><span id="hub-label">自動</span></button>
+      <button type="button" class="dock-btn tool" id="demo-btn" aria-pressed="false"><span class="dock-k">日夜</span><span>展示</span></button>
+      <button type="button" class="dock-btn tool" id="pause-btn" aria-pressed="false"><span class="dock-k">動畫</span><span id="pause-label">播放中</span></button>
+      <button type="button" class="dock-btn icon tool" id="move-btn" aria-pressed="false" title="切換：拖曳旋轉／拖曳移動"><span aria-hidden="true">✥</span><span class="sr">移動模式</span></button>
+      <button type="button" class="dock-btn icon more" id="more-btn" aria-expanded="false" aria-controls="dock" title="更多工具"><span aria-hidden="true">⋯</span><span class="sr">更多工具</span></button>
+    </div>
+    <div class="demo-bar" id="demo-bar" role="group" aria-label="日夜展示" hidden>
+      <span class="demo-clock" id="demo-clock" aria-live="off">10:00</span>
+      <button type="button" class="demo-play" id="demo-play" aria-label="暫停日夜展示">❚❚</button>
+      <button type="button" data-h="6.5">清晨</button>
+      <button type="button" data-h="12">白天</button>
+      <button type="button" data-h="17.6">黃昏</button>
+      <button type="button" data-h="22">夜晚</button>
+      <button type="button" class="demo-close" id="demo-close" aria-label="結束日夜展示">結束</button>
+    </div>
+
+    <aside class="sheet" id="stamp-panel" role="dialog" aria-modal="true" aria-labelledby="stamp-title" hidden>
+      <button type="button" class="close" id="stamp-close" aria-label="關閉">×</button>
+      <h2 id="stamp-title">都道府縣集印帳</h2>
+      <p class="sheet-lead" id="stamp-lead">點開一個縣，就會蓋上它的朱印。</p>
+      <p class="sheet-note">集印代表在這個網站裡逛過該縣，不代表實際去過。</p>
+      <div class="stamp-grid" id="stamp-grid"></div>
+    </aside>
+
+    <aside class="sheet" id="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title" hidden>
+      <button type="button" class="close" id="wish-close" aria-label="關閉">×</button>
+      <h2 id="wish-title">想去清單</h2>
+      <p class="sheet-lead" id="wish-lead"></p>
+      <ul class="wish-list" id="wish-list"></ul>
+      <div class="sd-actions wish-actions">
+        <button type="button" class="primary" id="wish-random">隨便逛一個</button>
+        <button type="button" id="wish-copy">複製清單</button>
+      </div>
+    </aside>
+    <dialog class="sheet route-share" id="route-share-dialog" aria-labelledby="route-share-title" aria-describedby="route-share-note">
+      <form method="dialog"><button type="submit" class="close" aria-label="關閉分享">×</button></form>
+      <h2 id="route-share-title">分享目前行程</h2>
+      <p class="sheet-lead" id="route-share-note">會分享整份行程的站點、分天、出發日、每站時間、交通工具和備註，包含你後來的修改。</p>
+      <div class="sd-actions">
+        <button type="button" class="primary" id="rt-copy-link" autofocus>複製可轉傳連結</button>
+        <button type="button" id="rt-copy">複製行程文字</button>
+        <button type="button" id="rt-share-native" hidden>用其他 App 分享</button>
+      </div>
+      <label class="route-share-manual" id="rt-share-manual" hidden>請手動複製下方內容
+        <textarea id="rt-share-text" readonly rows="3"></textarea>
+      </label>
+    </dialog>
+    <div class="toast" id="toast"><span id="toast-text" role="status"></span><div class="toast-actions" id="toast-actions"></div></div>
+
+    <aside class="sheet" id="help-panel" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+      <button type="button" class="close" id="help-close" aria-label="關閉">×</button>
+      <h2 id="help-title">怎麼操作</h2>
+      <ul class="help-list">
+        <li><b>旋轉</b><span class="for-mouse">滑鼠左鍵拖曳</span><span class="for-touch">一指拖曳</span></li>
+        <li><b>移動</b><span class="for-mouse">滑鼠右鍵拖曳</span><span class="for-touch">兩指一起拖曳，或按「⋯」裡的「✥」改成一指移動</span></li>
+        <li><b>縮放</b><span class="for-mouse">滾輪</span><span class="for-touch">兩指開合</span></li>
+        <li class="for-phone"><b>介紹面板</b>拉上面的橫條：往下縮小看地圖，往上看整頁；在景點介紹左右滑，換下一個景點</li>
+        <li><b>看地標</b>點一個縣，地標模型會在真實位置立起來；點模型、編號或卡片看景點詳情，按「‹ 回到…」回到清單</li>
+        <li><b>旅遊區</b>選了縣還能再放大一層：點藍綠色的牌子或縣內的地面，就會看到那一區的所有景點</li>
+        <li><b>想去清單</b>在景點介紹按「♡ 想去」收藏，右上「♥」可以打開清單；不知道去哪就按「隨便逛一個」</li>
+        <li><b>月份推薦</b>選月份後按「看列表」，可以依地區找當季景點和活動；也可以直接點地圖上的模型看介紹</li>
+        <li><b>交通</b>按右下「交通」切換主要機場、車站與港口的模型：自動（全日本時拉近才出現；選縣時立主要車站，進旅遊區看得到附近的車站、機場和港口）、顯示、隱藏；點模型或縣面板裡的「交通樞紐」看連接的路線</li>
+        <li><b>我的路線</b>按右下「路線」新增一條，搜尋景點一站一站加進來，或在景點介紹按「＋ 加入路線」；可以調整順序、交通工具和天數，再按「播放旅程」看車子一站一站走完（只存在這台裝置；地圖上的線只表示順序）</li>
+        <li class="for-mouse"><b>鍵盤</b>先按 Tab 讓地圖取得焦點，方向鍵旋轉、Shift＋方向鍵移動、＋／－縮放</li>
+        <li><b>日夜展示</b>按「日夜 展示」看一天的光線變化，可暫停或跳到清晨、白天、黃昏、夜晚（手機在「⋯」裡）</li>
+        <li><b>動畫</b>按「動畫」可暫停雲、船、海浪與模型動畫；系統設定減少動態效果時會自動停止</li>
+        <li><b>返回</b>按 Esc、點海面，或按面板右上的 ×</li>
+      </ul>
+      <p class="sheet-lead">地標是用程式組出來的示意模型，不是實際比例。天氣是 Open-Meteo 的目前三日預報，不會隨選的月份或日夜展示改變。熱門順序是本站的編輯排序。活動日期為往年慣例，花期與部分祭典每年不同，出發前請查當年公告。</p>
+    </aside>
+
+    <!-- 左下: 月份列と出典。上から積む -->
+    <div class="corner">
+      <button type="button" class="month-sum" id="month-sum" hidden></button>
+      <div class="months" id="months" role="group" aria-label="季節活動：選月份">
+        <span class="months-k" aria-hidden="true">活動</span>
+      </div>
+      <footer class="credit">
+        地圖：geoBoundaries（© OpenStreetMap contributors, ODbL）｜天氣：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（CC BY 4.0）｜地標為程式生成的示意模型｜<a href="./THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener">開源授權</a>
+      </footer>
+    </div>
+
+  </body>
+</html>
