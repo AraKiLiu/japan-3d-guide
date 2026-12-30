@@ -28,18 +28,18 @@
         setTimeout(function () { window.__bootFail("slow"); }, 20000);
       })();
     </script>
-    <script type="module" crossorigin src="./assets/main-CFJPFnBd.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DIbePYYx.js">
-    <link rel="modulepreload" crossorigin href="./assets/prefs-dy2uApNt.js">
-    <link rel="modulepreload" crossorigin href="./assets/events-PHNuT96k.js">
+    <script type="module" crossorigin src="./assets/main-CmlAnLkl.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/looks-BOy4jf-C.js">
+    <link rel="modulepreload" crossorigin href="./assets/prefs-CNUzrjhD.js">
+    <link rel="modulepreload" crossorigin href="./assets/events-C2IVzW83.js">
     <link rel="modulepreload" crossorigin href="./assets/hubs-D5QAdp7D.js">
-    <link rel="modulepreload" crossorigin href="./assets/clock-DN2uLj9Q.js">
+    <link rel="modulepreload" crossorigin href="./assets/clock-tGigDHoC.js">
     <link rel="modulepreload" crossorigin href="./assets/snow-bgexxbwR.js">
     <link rel="modulepreload" crossorigin href="./assets/seasons-RxcG-X23.js">
-    <link rel="modulepreload" crossorigin href="./assets/spots-BBdU_ZIQ.js">
-    <link rel="modulepreload" crossorigin href="./assets/looks-BRRd8yU8.js">
+    <link rel="modulepreload" crossorigin href="./assets/spots-CxOZaEn7.js">
     <link rel="modulepreload" crossorigin href="./assets/event-spots-DL5yX4gR.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-CJgNN1YX.css">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DclECHGd.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-g28mBr3T.css">
   </head>
   <body>
     <canvas id="stage" tabindex="0" role="application" aria-label="日本 3D 地圖。方向鍵旋轉、加減號縮放、Esc 返回" hidden></canvas>
@@ -105,7 +105,7 @@
       <button type="button" class="demo-play" id="demo-play" aria-label="暫停日夜展示">❚❚</button>
       <button type="button" data-h="6.5">清晨</button>
       <button type="button" data-h="12">白天</button>
-      <button type="button" data-h="17.6">黃昏</button>
+      <button type="button" data-h="17.5">黃昏</button>
       <button type="button" data-h="22">夜晚</button>
       <button type="button" class="demo-close" id="demo-close" aria-label="結束日夜展示">結束</button>
     </div>
@@ -115,17 +115,42 @@
       <h2 id="stamp-title">都道府縣集印帳</h2>
       <p class="sheet-lead" id="stamp-lead">點開一個縣，就會蓋上它的朱印。</p>
       <p class="sheet-note">集印代表在這個網站裡逛過該縣，不代表實際去過。</p>
-      <div class="stamp-grid" id="stamp-grid"></div>
+      <div class="stamp-filter" role="group" aria-label="篩選集印">
+        <button type="button" data-stamp-filter="all" aria-pressed="true">全部</button>
+        <button type="button" data-stamp-filter="todo" aria-pressed="false">未集印</button>
+        <button type="button" data-stamp-filter="done" aria-pressed="false">已集印</button>
+      </div>
+      <div id="stamp-grid"></div>
     </aside>
 
     <aside class="sheet" id="wish-panel" role="dialog" aria-modal="true" aria-labelledby="wish-title" hidden>
       <button type="button" class="close" id="wish-close" aria-label="關閉">×</button>
       <h2 id="wish-title">想去清單</h2>
       <p class="sheet-lead" id="wish-lead"></p>
+      <div class="wish-controls" id="wish-controls">
+        <div class="wish-filters" role="group" aria-label="篩選收藏">
+          <input type="search" id="wish-query" placeholder="搜尋收藏" aria-label="搜尋收藏" autocomplete="off">
+          <select id="wish-region" aria-label="地區"><option value="">所有地區</option></select>
+          <select id="wish-pref" aria-label="都道府縣"><option value="">所有縣市</option></select>
+          <select id="wish-month" aria-label="正當季月份"><option value="">所有月份</option></select>
+        </div>
+        <div class="wish-result">
+          <span id="wish-count" role="status"></span>
+          <button type="button" id="wish-copy">複製全部收藏</button>
+        </div>
+        <div class="wish-target" role="group" aria-label="加入行程">
+          <select id="wish-trip" aria-label="加入哪條行程"></select>
+          <select id="wish-day" aria-label="加入第幾天"></select>
+          <button type="button" class="primary" id="wish-add">加入勾選項目</button>
+        </div>
+      </div>
+      <div class="wish-feedback" id="wish-feedback" hidden>
+        <span id="wish-message" role="status"></span>
+        <button type="button" id="wish-undo" hidden>復原</button>
+      </div>
       <ul class="wish-list" id="wish-list"></ul>
       <div class="sd-actions wish-actions">
         <button type="button" class="primary" id="wish-random">隨便逛一個</button>
-        <button type="button" id="wish-copy">複製清單</button>
       </div>
     </aside>
     <dialog class="sheet route-share" id="route-share-dialog" aria-labelledby="route-share-title" aria-describedby="route-share-note">
