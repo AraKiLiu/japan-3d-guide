@@ -1,1 +1,0 @@
-export{t as PREFS,n as REGIONS,r as TAGS}from"./prefs-CNUzrjhD.js";

@@ -7,20 +7,20 @@
       "_sights-D_h114p7.js"
     ]
   },
-  "_clock-tGigDHoC.js": {
-    "file": "assets/clock-tGigDHoC.js",
+  "_clock-Cc6Q82UG.js": {
+    "file": "assets/clock-Cc6Q82UG.js",
     "name": "clock",
     "imports": [
-      "_events-C2IVzW83.js",
+      "_events-Ba-zTKQ1.js",
       "_hubs-D5QAdp7D.js"
     ]
   },
-  "_event-spots-DL5yX4gR.js": {
-    "file": "assets/event-spots-DL5yX4gR.js",
+  "_event-spots-qlLYYJJn.js": {
+    "file": "assets/event-spots-qlLYYJJn.js",
     "name": "event-spots"
   },
-  "_events-C2IVzW83.js": {
-    "file": "assets/events-C2IVzW83.js",
+  "_events-Ba-zTKQ1.js": {
+    "file": "assets/events-Ba-zTKQ1.js",
     "name": "events"
   },
   "_fest-scene-CbI7mzQC.js": {
@@ -43,8 +43,8 @@
     "file": "assets/hubs-D5QAdp7D.js",
     "name": "hubs"
   },
-  "_looks-BOy4jf-C.js": {
-    "file": "assets/looks-BOy4jf-C.js",
+  "_looks-CNNOTYXq.js": {
+    "file": "assets/looks-CNNOTYXq.js",
     "name": "looks"
   },
   "_meisho-r5-BJjZ02v4.js": {
@@ -55,8 +55,8 @@
       "_parts-C8UbgmU9.js"
     ]
   },
-  "_models-BwEZ41nI.js": {
-    "file": "assets/models-BwEZ41nI.js",
+  "_models-BDwWEYvw.js": {
+    "file": "assets/models-BDwWEYvw.js",
     "name": "models",
     "imports": [
       "_snow-bgexxbwR.js",
@@ -78,10 +78,13 @@
       "src/models-fest/floats.js",
       "src/models-fest/garden-plan.js",
       "src/models-fest/journey.js",
+      "src/models-fest/meibutsu.js",
       "src/models-fest/meisho-r5.js",
+      "src/models-fest/meisho-r6.js",
       "src/models-fest/museums.js",
       "src/models-fest/oldhall.js",
       "src/models-fest/onsen-plan.js",
+      "src/models-fest/onsen-street-plan.js",
       "src/models-fest/parks.js",
       "src/models-fest/parts.js",
       "src/models-fest/people.js",
@@ -114,6 +117,14 @@
       "_parts-C8UbgmU9.js"
     ]
   },
+  "_onsen-street-plan-PTZjfh3H.js": {
+    "file": "assets/onsen-street-plan-PTZjfh3H.js",
+    "name": "onsen-street-plan",
+    "imports": [
+      "_three.core-DxYsnfCb.js",
+      "_parts-C8UbgmU9.js"
+    ]
+  },
   "_parts-C8UbgmU9.js": {
     "file": "assets/parts-C8UbgmU9.js",
     "name": "parts",
@@ -121,8 +132,8 @@
       "_three.core-DxYsnfCb.js"
     ]
   },
-  "_prefs-CNUzrjhD.js": {
-    "file": "assets/prefs-CNUzrjhD.js",
+  "_prefs-feHxNeLf.js": {
+    "file": "assets/prefs-feHxNeLf.js",
     "name": "prefs"
   },
   "_preload-helper-DclECHGd.js": {
@@ -140,8 +151,8 @@
     "file": "assets/shrine-look-q4HVSunV.js",
     "name": "shrine-look"
   },
-  "_shrine-plan-CUmsPL0x.js": {
-    "file": "assets/shrine-plan-CUmsPL0x.js",
+  "_shrine-plan-Dg7Xf35s.js": {
+    "file": "assets/shrine-plan-Dg7Xf35s.js",
     "name": "shrine-plan",
     "imports": [
       "_three.core-DxYsnfCb.js",
@@ -213,13 +224,13 @@
     ]
   },
   "gallery.html": {
-    "file": "assets/gallery-6RLGIEBy.js",
+    "file": "assets/gallery-Bhq5j12w.js",
     "name": "gallery",
     "src": "gallery.html",
     "isEntry": true,
     "imports": [
-      "_looks-BOy4jf-C.js",
-      "_models-BwEZ41nI.js",
+      "_looks-CNNOTYXq.js",
+      "_models-BDwWEYvw.js",
       "_three.core-DxYsnfCb.js",
       "_preload-helper-DclECHGd.js"
     ],
@@ -233,18 +244,18 @@
     ]
   },
   "index.html": {
-    "file": "assets/main-CmlAnLkl.js",
+    "file": "assets/main-i4V7pGY2.js",
     "name": "main",
     "src": "index.html",
     "isEntry": true,
     "imports": [
-      "_looks-BOy4jf-C.js",
-      "_prefs-CNUzrjhD.js",
-      "_events-C2IVzW83.js",
-      "_clock-tGigDHoC.js",
+      "_looks-CNNOTYXq.js",
+      "_prefs-feHxNeLf.js",
+      "_events-Ba-zTKQ1.js",
+      "_clock-Cc6Q82UG.js",
       "_seasons-RxcG-X23.js",
       "_spots-CxOZaEn7.js",
-      "_event-spots-DL5yX4gR.js",
+      "_event-spots-qlLYYJJn.js",
       "_hubs-D5QAdp7D.js",
       "_preload-helper-DclECHGd.js"
     ],
@@ -252,25 +263,25 @@
       "src/map-view.js"
     ],
     "css": [
-      "assets/main-g28mBr3T.css"
+      "assets/main-gGG2BV6n.css"
     ]
   },
   "src/data/event-spots.js": {
-    "file": "assets/event-spots-C_Tv5AGs.js",
+    "file": "assets/event-spots-D7HTZmw-.js",
     "name": "event-spots",
     "src": "src/data/event-spots.js",
     "isDynamicEntry": true,
     "imports": [
-      "_event-spots-DL5yX4gR.js"
+      "_event-spots-qlLYYJJn.js"
     ]
   },
   "src/data/events.js": {
-    "file": "assets/events-C6Dgne9i.js",
+    "file": "assets/events-nrpJTEEs.js",
     "name": "events",
     "src": "src/data/events.js",
     "isDynamicEntry": true,
     "imports": [
-      "_events-C2IVzW83.js"
+      "_events-Ba-zTKQ1.js"
     ]
   },
   "src/data/hubs.js": {
@@ -283,25 +294,25 @@
     ]
   },
   "src/data/prefs.js": {
-    "file": "assets/prefs-B6vDyqEz.js",
+    "file": "assets/prefs-B-UYyzHE.js",
     "name": "prefs",
     "src": "src/data/prefs.js",
     "isDynamicEntry": true,
     "imports": [
-      "_prefs-CNUzrjhD.js"
+      "_prefs-feHxNeLf.js"
     ]
   },
   "src/map-view.js": {
-    "file": "assets/map-view-C-hWCKge.js",
+    "file": "assets/map-view-BJqP6B8k.js",
     "name": "map-view",
     "src": "src/map-view.js",
     "isDynamicEntry": true,
     "imports": [
-      "_prefs-CNUzrjhD.js",
-      "_events-C2IVzW83.js",
-      "_clock-tGigDHoC.js",
+      "_prefs-feHxNeLf.js",
+      "_events-Ba-zTKQ1.js",
+      "_clock-Cc6Q82UG.js",
       "_hubs-D5QAdp7D.js",
-      "_models-BwEZ41nI.js",
+      "_models-BDwWEYvw.js",
       "_seasons-RxcG-X23.js",
       "_spots-CxOZaEn7.js",
       "_three.core-DxYsnfCb.js",
@@ -337,13 +348,13 @@
     ]
   },
   "src/models-fest/classic-build.js": {
-    "file": "assets/classic-build-CFPB6wM-.js",
+    "file": "assets/classic-build-DrTla4hO.js",
     "name": "classic-build",
     "src": "src/models-fest/classic-build.js",
     "isDynamicEntry": true,
     "imports": [
       "_sights-D_h114p7.js",
-      "_shrine-plan-CUmsPL0x.js",
+      "_shrine-plan-Dg7Xf35s.js",
       "_temple-plan-Dgt3SIyo.js",
       "_meisho-r5-BJjZ02v4.js",
       "_parts-C8UbgmU9.js",
@@ -351,7 +362,7 @@
     ]
   },
   "src/models-fest/classic-city.js": {
-    "file": "assets/classic-city-vtGgjr-C.js",
+    "file": "assets/classic-city-CEXrrSqQ.js",
     "name": "classic-city",
     "src": "src/models-fest/classic-city.js",
     "isDynamicEntry": true,
@@ -361,7 +372,7 @@
     ]
   },
   "src/models-fest/classic-nature.js": {
-    "file": "assets/classic-nature-BFMkq0xZ.js",
+    "file": "assets/classic-nature-v9WOmsWm.js",
     "name": "classic-nature",
     "src": "src/models-fest/classic-nature.js",
     "isDynamicEntry": true,
@@ -373,7 +384,7 @@
     ]
   },
   "src/models-fest/classic-town.js": {
-    "file": "assets/classic-town-55xR0S4C.js",
+    "file": "assets/classic-town-Bbkct30c.js",
     "name": "classic-town",
     "src": "src/models-fest/classic-town.js",
     "isDynamicEntry": true,
@@ -381,6 +392,7 @@
       "_three.core-DxYsnfCb.js",
       "_onsen-plan-Bw9dyZ_f.js",
       "_street-plan-dt4bI9Dj.js",
+      "_onsen-street-plan-PTZjfh3H.js",
       "_meisho-r5-BJjZ02v4.js",
       "_parts-C8UbgmU9.js"
     ]
@@ -449,6 +461,15 @@
       "_three.core-DxYsnfCb.js"
     ]
   },
+  "src/models-fest/meibutsu.js": {
+    "file": "assets/meibutsu-1kc1e3hL.js",
+    "name": "meibutsu",
+    "src": "src/models-fest/meibutsu.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.core-DxYsnfCb.js"
+    ]
+  },
   "src/models-fest/meisho-r5.js": {
     "file": "assets/meisho-r5-DytcAvCL.js",
     "name": "meisho-r5",
@@ -456,6 +477,16 @@
     "isDynamicEntry": true,
     "imports": [
       "_meisho-r5-BJjZ02v4.js"
+    ]
+  },
+  "src/models-fest/meisho-r6.js": {
+    "file": "assets/meisho-r6-WQe4TW8L.js",
+    "name": "meisho-r6",
+    "src": "src/models-fest/meisho-r6.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.core-DxYsnfCb.js",
+      "_parts-C8UbgmU9.js"
     ]
   },
   "src/models-fest/museums.js": {
@@ -485,6 +516,15 @@
     "isDynamicEntry": true,
     "imports": [
       "_onsen-plan-Bw9dyZ_f.js"
+    ]
+  },
+  "src/models-fest/onsen-street-plan.js": {
+    "file": "assets/onsen-street-plan-AVxDOhm1.js",
+    "name": "onsen-street-plan",
+    "src": "src/models-fest/onsen-street-plan.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_onsen-street-plan-PTZjfh3H.js"
     ]
   },
   "src/models-fest/parks.js": {
@@ -524,12 +564,12 @@
     ]
   },
   "src/models-fest/shrine-plan.js": {
-    "file": "assets/shrine-plan-DaT2XZrx.js",
+    "file": "assets/shrine-plan-D_DQYbqh.js",
     "name": "shrine-plan",
     "src": "src/models-fest/shrine-plan.js",
     "isDynamicEntry": true,
     "imports": [
-      "_shrine-plan-CUmsPL0x.js"
+      "_shrine-plan-Dg7Xf35s.js"
     ]
   },
   "src/models-fest/sights.js": {
@@ -580,7 +620,7 @@
     ]
   },
   "src/models-fest/signature5.js": {
-    "file": "assets/signature5-2Pzh8hPU.js",
+    "file": "assets/signature5-DvUbdGpr.js",
     "name": "signature5",
     "src": "src/models-fest/signature5.js",
     "isDynamicEntry": true,
@@ -619,7 +659,7 @@
     ]
   },
   "src/models-fest/sky.js": {
-    "file": "assets/sky-BzD46ITX.js",
+    "file": "assets/sky-B9Lv4T0r.js",
     "name": "sky",
     "src": "src/models-fest/sky.js",
     "isDynamicEntry": true,
