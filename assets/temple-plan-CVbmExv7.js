@@ -1,1 +1,0 @@
-export{t as default}from"./temple-plan-Dgt3SIyo.js";

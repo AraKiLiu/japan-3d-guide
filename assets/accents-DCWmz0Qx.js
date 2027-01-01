@@ -1,0 +1,1 @@
+export{t as default}from"./accents-CS2_OvTt.js";
